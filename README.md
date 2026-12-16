@@ -6,7 +6,9 @@ Read Google Ads click quality, Account GUARD, landing page health and evidence r
 
 The stopfakeclicks [remote MCP endpoint](https://api.stopfakeclicks.com/.well-known/oauth-protected-resource/mcp) is available for integration testing. It uses Streamable HTTP at `https://api.stopfakeclicks.com/mcp` and [OAuth with S256 PKCE](https://api.stopfakeclicks.com/.well-known/oauth-authorization-server). An unauthenticated request for reports returns HTTP 401.
 
-**Directory status** · ChatGPT and Claude listings are pending submission. End-to-end testing in both apps remains open. Registration is limited to supported ChatGPT and Claude callbacks.
+**Official MCP Registry** · [stopfakeclicks – Google Ads reports](https://registry.modelcontextprotocol.io/v0.1/servers/com.stopfakeclicks.api%2Fgoogle-ads-reports/versions/latest) is listed as `com.stopfakeclicks.api/google-ads-reports`. See [server.json](server.json) for the public metadata.
+
+**Client availability** · The ChatGPT and Claude directory submissions are under review. OAuth registration is limited to supported ChatGPT and Claude callback URLs. A registry listing does not grant access to reports.
 
 ### Choosing reports
 

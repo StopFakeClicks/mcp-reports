@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stopfakeclicks.api/google-ads-reports",
+  "title": "stopfakeclicks – Google Ads reports",
+  "description": "Review Google Ads click fraud signals, ad costs, lead quality and landing page health. Read-only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://stopfakeclicks.com/help/mcp",
+  "repository": {
+    "url": "https://github.com/StopFakeClicks/mcp-reports",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://stopfakeclicks.com/favicon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.stopfakeclicks.com/mcp"
+    }
+  ]
+}
