@@ -8,7 +8,31 @@ The stopfakeclicks [remote MCP endpoint](https://api.stopfakeclicks.com/.well-kn
 
 **Official MCP Registry** · [stopfakeclicks – Google Ads reports](https://registry.modelcontextprotocol.io/v0.1/servers/com.stopfakeclicks.api%2Fgoogle-ads-reports/versions/latest) is listed as `com.stopfakeclicks.api/google-ads-reports`. See [server.json](server.json) for the public metadata.
 
-**Client availability** · The ChatGPT and Claude directory submissions are under review. OAuth registration is limited to supported ChatGPT and Claude callback URLs. A registry listing does not grant access to reports.
+### How do I read Google Ads reports in Claude?
+
+Open [stopfakeclicks in the Claude directory](https://claude.ai/directory/stopfakeclicks), choose **Connect**, and sign in to stopfakeclicks. For a first check, select one site and the Account GUARD report. Ask Claude “Is Account GUARD monitoring this site, and is anything waiting for review?” A monitoring gap is a reason to check the dashboard. It does not by itself prove a takeover.
+
+**ChatGPT and manual setup.** Where your plan and workspace allow custom connectors, use the hosted endpoint above and select OAuth. The server supports ChatGPT and Claude callback URLs. A personal API token is only needed for the separate command-line client below. Never paste a token into chat.
+
+**Two separate permissions.** [Connect Google Ads](https://stopfakeclicks.com/setup/connect-google-ads) links an advertiser account to stopfakeclicks. The MCP connection grants an assistant read-only access to selected reports. It cannot change budgets, pause campaigns or edit IP exclusions.
+
+<details>
+<summary>Setup guides in 10 languages</summary>
+
+| Language | Report permissions | Claude | ChatGPT | Code examples |
+| --- | --- | --- | --- | --- |
+| English | [MCP](https://stopfakeclicks.com/help/mcp) | [Claude](https://stopfakeclicks.com/help/claude) | [ChatGPT](https://stopfakeclicks.com/help/chatgpt) | [GitHub](https://stopfakeclicks.com/help/github) |
+| Polski | [MCP](https://stopfakeclicks.com/pl/help/mcp) | [Claude](https://stopfakeclicks.com/pl/help/claude) | [ChatGPT](https://stopfakeclicks.com/pl/help/chatgpt) | [GitHub](https://stopfakeclicks.com/pl/help/github) |
+| Deutsch | [MCP](https://stopfakeclicks.com/de/help/mcp) | [Claude](https://stopfakeclicks.com/de/help/claude) | [ChatGPT](https://stopfakeclicks.com/de/help/chatgpt) | [GitHub](https://stopfakeclicks.com/de/help/github) |
+| Español | [MCP](https://stopfakeclicks.com/es/help/mcp) | [Claude](https://stopfakeclicks.com/es/help/claude) | [ChatGPT](https://stopfakeclicks.com/es/help/chatgpt) | [GitHub](https://stopfakeclicks.com/es/help/github) |
+| Français | [MCP](https://stopfakeclicks.com/fr/help/mcp) | [Claude](https://stopfakeclicks.com/fr/help/claude) | [ChatGPT](https://stopfakeclicks.com/fr/help/chatgpt) | [GitHub](https://stopfakeclicks.com/fr/help/github) |
+| Italiano | [MCP](https://stopfakeclicks.com/it/help/mcp) | [Claude](https://stopfakeclicks.com/it/help/claude) | [ChatGPT](https://stopfakeclicks.com/it/help/chatgpt) | [GitHub](https://stopfakeclicks.com/it/help/github) |
+| Nederlands | [MCP](https://stopfakeclicks.com/nl/help/mcp) | [Claude](https://stopfakeclicks.com/nl/help/claude) | [ChatGPT](https://stopfakeclicks.com/nl/help/chatgpt) | [GitHub](https://stopfakeclicks.com/nl/help/github) |
+| Português (Brasil) | [MCP](https://stopfakeclicks.com/pt-br/help/mcp) | [Claude](https://stopfakeclicks.com/pt-br/help/claude) | [ChatGPT](https://stopfakeclicks.com/pt-br/help/chatgpt) | [GitHub](https://stopfakeclicks.com/pt-br/help/github) |
+| العربية | [MCP](https://stopfakeclicks.com/ar/help/mcp) | [Claude](https://stopfakeclicks.com/ar/help/claude) | [ChatGPT](https://stopfakeclicks.com/ar/help/chatgpt) | [GitHub](https://stopfakeclicks.com/ar/help/github) |
+| 简体中文 | [MCP](https://stopfakeclicks.com/zh/help/mcp) | [Claude](https://stopfakeclicks.com/zh/help/claude) | [ChatGPT](https://stopfakeclicks.com/zh/help/chatgpt) | [GitHub](https://stopfakeclicks.com/zh/help/github) |
+
+</details>
 
 ### Choosing reports
 
