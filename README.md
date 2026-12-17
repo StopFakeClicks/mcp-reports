@@ -65,6 +65,21 @@ node --test examples.test.mjs
 
 For a partial week, £32.75 with four covered days describes those four days. Missing days have unknown spend. A confirmed zero is different from missing data.
 
+### Could a budget alert mean the campaign has stopped?
+
+An alert alone leaves the campaign running. In Hold mode, Account GUARD can also request a pause. Check the campaign status in Google Ads to see whether it succeeded. The read-only MCP tool `get_guard_status` reports monitoring coverage and pending reviews. It cannot pause a campaign or identify who edited the budget.
+
+[Try the Account GUARD budget simulator](https://stopfakeclicks.com/help/account-guard) or [open the eight sample outcomes as CSV](account-guard-demo.csv). No sign-in or live campaign is needed.
+
+For this example, a known active campaign starts at a daily budget of $100. The check looks for both a rise to at least three times the reference and an increase of at least $50. These are stopfakeclicks rules for a daily budget. The figures below are simulated settings. Actual spend is unknown.
+
+| New daily budget | Alert only | Hold |
+| --- | --- | --- |
+| $120 or $299 | No budget jump alert | No budget jump alert |
+| $300 or $500 | Alert | Alert and pause request |
+
+To investigate a real edit, use [Google Ads change history](https://support.google.com/google-ads/answer/19888?hl=en) to check the user and time. A system entry can represent automation. Check the Cost column separately for the period you need.
+
 ## Privacy and support
 
 The sample identifier is fictional. Keep real site identifiers, account data, authorization headers and report outputs out of public issues and chat prompts. Review which sites a client can access before connecting it. See [connection instructions](https://stopfakeclicks.com/help/mcp) and [support](https://stopfakeclicks.com/contact).

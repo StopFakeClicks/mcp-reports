@@ -1,0 +1,9 @@
+example_reference_usd,example_daily_budget_usd,mode,budget_spike_detected,pause_request_planned
+100,120,alert,false,false
+100,120,hold,false,false
+100,299,alert,false,false
+100,299,hold,false,false
+100,300,alert,true,false
+100,300,hold,true,true
+100,500,alert,true,false
+100,500,hold,true,true
