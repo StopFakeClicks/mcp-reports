@@ -8,11 +8,13 @@ The stopfakeclicks [remote MCP endpoint](https://api.stopfakeclicks.com/.well-kn
 
 **Official MCP Registry** · [stopfakeclicks – Google Ads reports](https://registry.modelcontextprotocol.io/v0.1/servers/com.stopfakeclicks.api%2Fgoogle-ads-reports/versions/latest) is listed as `com.stopfakeclicks.api/google-ads-reports`. See [server.json](server.json) for the public metadata.
 
+[Glama connector listing](https://glama.ai/mcp/connectors/com.stopfakeclicks.api/google-ads-reports) · [Setup and access controls](https://stopfakeclicks.com/help/mcp). Directory checks may lack OAuth access. Use a supported client to sign in.
+
 ### How do I read Google Ads reports in Claude?
 
 Open [stopfakeclicks in the Claude directory](https://claude.ai/directory/stopfakeclicks), choose **Connect**, and sign in to stopfakeclicks. For a first check, select one site and the Account GUARD report. Ask Claude “Is Account GUARD monitoring this site, and is anything waiting for review?” A monitoring gap is a reason to check the dashboard. It does not by itself prove a takeover.
 
-**ChatGPT and manual setup.** Where your plan and workspace allow custom connectors, use the hosted endpoint above and select OAuth. The server supports ChatGPT and Claude callback URLs. A personal API token is only needed for the separate command-line client below. Never paste a token into chat.
+**ChatGPT and manual setup.** Where your plan and workspace allow custom connectors, use the hosted endpoint above and select OAuth. The server supports ChatGPT and Claude callback URLs. The local clients below use a separate personal token. Never paste a token into chat.
 
 **Two separate permissions.** [Connect Google Ads](https://stopfakeclicks.com/setup/connect-google-ads) links an advertiser account to stopfakeclicks. The MCP connection grants an assistant read-only access to selected reports. It cannot change budgets, pause campaigns or edit IP exclusions.
 
@@ -46,6 +48,43 @@ Sign in with an active stopfakeclicks account, check the assistant name and sele
 | Evidence | Separate categories of click evidence, data gaps and limitations for 60 days |
 
 The hosted reports omit form contents and raw visitor IPs. The assistant cannot change campaigns or submit refund claims. Revocation stops further reads. Results already shared may remain in your chat history. Review your assistant's data settings and the [stopfakeclicks privacy policy](https://stopfakeclicks.com/privacy).
+
+## Gemini CLI and Google Antigravity
+
+Use the local **stdio** adapter with Node.js 22 or later. This is a manual setup for [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) and [Antigravity](https://antigravity.google/docs/mcp/). It does not install a connector in the consumer Gemini app. The hosted OAuth service currently accepts ChatGPT and Claude redirects.
+
+1. Download this repository or run `git clone https://github.com/StopFakeClicks/mcp-reports.git`. In its folder run `node --test`. The adapter uses only Node.js built-ins.
+2. Merge the entry below into `mcpServers` in Gemini CLI's `~/.gemini/settings.json` or Antigravity's `~/.gemini/config/mcp_config.json`. Replace the example path with the absolute path to your copy. Restart the client. Verify discovery of the four tools before supplying a credential.
+3. For live reports, create a **personal** token in [Dashboard → Settings → MCP access](https://stopfakeclicks.com/dashboard/settings). This credential can read reports across your account. Use only a trusted client and workspace. Keep tool approvals on. Revoke the token in Settings when finished.
+4. Provide `SFC_MCP_TOKEN` to the adapter process through your local secret manager. If the client filters environment variables, use a private file outside your repository containing one line, `SFC_MCP_TOKEN=<personal-token>`. Restrict it to your OS user. Insert `"--env-file=/absolute/private/path/sfc.env"` as the **first** item in `args` before the script path. Restart the client. Never put the value in JSON, chat, shell history or version control.
+
+```json
+{
+  "mcpServers": {
+    "stopfakeclicks": {
+      "command": "node",
+      "args": ["/absolute/path/mcp-reports/stdio.mjs"]
+    }
+  }
+}
+```
+
+Ask “How many suspicious paid clicks were recorded in the last seven days? Show how many days have cost data.” The local adapter uses a seven-day account summary and 60 days for the evidence pack. All calls except the summary require a site ID. Each approved read uses the existing HTTPS report endpoint at `https://api.stopfakeclicks.com/api/mcp`. Discovery is local and works without a token. The client can send report contents to its model provider.
+
+[Gemini setup in ten languages](https://stopfakeclicks.com/help/gemini) · [All MCP guides](https://stopfakeclicks.com/help/mcp)
+
+### Localized Gemini guides
+
+- [How do I connect Gemini CLI to Google Ads reports?](https://stopfakeclicks.com/help/gemini)
+- [Jak połączyć Gemini CLI z raportami Google Ads?](https://stopfakeclicks.com/pl/help/gemini)
+- [Wie verbinde ich Gemini CLI mit Google Ads-Berichten?](https://stopfakeclicks.com/de/help/gemini)
+- [Comment connecter Gemini CLI aux rapports Google Ads ?](https://stopfakeclicks.com/fr/help/gemini)
+- [¿Cómo conecto Gemini CLI con los informes de Google Ads?](https://stopfakeclicks.com/es/help/gemini)
+- [Como conectar o Gemini CLI aos relatórios do Google Ads?](https://stopfakeclicks.com/pt-br/help/gemini)
+- [Come collegare Gemini CLI ai report di Google Ads?](https://stopfakeclicks.com/it/help/gemini)
+- [Hoe koppel ik Gemini CLI aan Google Ads-rapporten?](https://stopfakeclicks.com/nl/help/gemini)
+- [كيف أربط Gemini CLI بتقارير Google Ads؟](https://stopfakeclicks.com/ar/help/gemini)
+- [如何将 Gemini CLI 连接到 Google Ads 报告？](https://stopfakeclicks.com/zh/help/gemini)
 
 ## Offline examples
 
