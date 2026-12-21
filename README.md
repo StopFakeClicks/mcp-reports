@@ -57,6 +57,8 @@ For live data, create a dedicated personal token in [Settings → MCP access](ht
 
 ### Gemini CLI
 
+[View stopfakeclicks in the Gemini CLI extension gallery](https://geminicli.com/extensions/?name=StopFakeClicksmcp-reports). The gallery links to this repository. Use either the extension or the manual configuration below.
+
 Run the following command and review the permission prompt.
 
 ```sh
