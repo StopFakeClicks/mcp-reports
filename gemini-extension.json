@@ -1,0 +1,19 @@
+{
+  "name": "stopfakeclicks",
+  "version": "1.0.0",
+  "description": "Review suspicious Google Ads clicks, cost coverage, Account GUARD alerts and landing page health with four read-only reports.",
+  "mcpServers": {
+    "stopfakeclicks": {
+      "command": "node",
+      "args": ["${extensionPath}/stdio.mjs"]
+    }
+  },
+  "settings": [
+    {
+      "name": "stopfakeclicks report token",
+      "description": "Create a personal token at https://stopfakeclicks.com/dashboard/settings under MCP access. It can read reports for all sites on your account.",
+      "envVar": "SFC_MCP_TOKEN",
+      "sensitive": true
+    }
+  ]
+}

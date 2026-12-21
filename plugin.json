@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "stopfakeclicks",
+  "displayName": "stopfakeclicks",
+  "version": "1.0.0",
+  "description": "Check suspicious Google Ads clicks, cost coverage, Account GUARD alerts and landing page health. Read four reports without changing campaigns.",
+  "author": {
+    "name": "stopfakeclicks",
+    "url": "https://stopfakeclicks.com"
+  },
+  "homepage": "https://stopfakeclicks.com/help/gemini",
+  "repository": "https://github.com/StopFakeClicks/mcp-reports",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "How many paid clicks looked suspicious over the last seven days? Show how many days have cost data.",
+    "Check Account GUARD for my site and explain which alerts need attention. Ask me for the site ID first.",
+    "Check my landing page health and summarize the issues. Ask me for the site ID first."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "reports": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/stdio.mjs"],
+      "env": {
+        "SFC_MCP_TOKEN": "${SFC_MCP_TOKEN}"
+      },
+      "variables": [
+        {
+          "name": "SFC_MCP_TOKEN",
+          "title": "stopfakeclicks report token",
+          "description": "Create a personal token under MCP access. It can read reports for all sites on your account.",
+          "link": "https://stopfakeclicks.com/dashboard/settings"
+        }
+      ]
+    }
+  }
+}

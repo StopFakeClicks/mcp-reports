@@ -1,5 +1,5 @@
 import { createInterface } from 'node:readline'
-import { pathToFileURL } from 'node:url'
+import { realpathSync } from 'node:fs'
 import { readReport } from './read-report.mjs'
 
 const descriptions = {
@@ -52,7 +52,16 @@ export async function handle(message, token) {
 }
 
 // Only protocol responses go to stdout. Never echo requests or diagnostics.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+function isEntryPoint() {
+  if (typeof import.meta.main === 'boolean') return import.meta.main
+  // Earlier Node 22 releases resolve ESM symlinks but keep the original argv.
+  try {
+    return !!process.argv[1] && realpathSync(process.argv[1]) === realpathSync(new URL(import.meta.url))
+  } catch {
+    return false
+  }
+}
+if (isEntryPoint()) {
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     let result
     try {

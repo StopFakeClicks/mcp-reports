@@ -51,7 +51,36 @@ The hosted reports omit form contents and raw visitor IPs. The assistant cannot 
 
 ## Gemini CLI and Google Antigravity
 
-Use the local **stdio** adapter with Node.js 22 or later. This is a manual setup for [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) and [Antigravity](https://antigravity.google/docs/mcp/). It does not install a connector in the consumer Gemini app. The hosted OAuth service currently accepts ChatGPT and Claude redirects.
+Use one setup per client. Both plugins run the same local **stdio** adapter and require Node.js 22 or later on your PATH. Remove duplicate manual server entries before switching. These plugins work with developer tools. The consumer Gemini app has a separate integration system.
+
+For live data, create a dedicated personal token in [Settings → MCP access](https://stopfakeclicks.com/dashboard/settings). It can read reports for **all sites on the account**. Use only a trusted workspace. Enter the token in the client's setup prompt, keep tool approval prompts enabled and revoke the token in Settings when you no longer need it. Never paste it into chat or commit it to source control. The client can share returned reports with its model provider.
+
+### Gemini CLI
+
+Run the following command and review the permission prompt.
+
+```sh
+gemini extensions install https://github.com/StopFakeClicks/mcp-reports
+```
+
+Enter your personal token when Gemini CLI prompts for the sensitive setting. To configure it later, run `gemini extensions config stopfakeclicks`. Restart Gemini CLI, then check `gemini mcp list` for a connected server. Use `/mcp` to see the four tools. To remove the extension, run `gemini extensions uninstall stopfakeclicks`.
+
+### Google Antigravity
+
+Install directly from GitHub using the Antigravity CLI.
+
+```sh
+agy plugin install https://github.com/StopFakeClicks/mcp-reports
+agy plugin enable stopfakeclicks
+```
+
+The plugin starts disabled until you supply your personal report token. Open the Plugins panel or use `/plugin` to enable it and complete setup. Run `agy plugin list` to verify that stopfakeclicks has one MCP server. Look for its four tools under `stopfakeclicks_reports`. To remove the plugin, run `agy plugin uninstall stopfakeclicks`.
+
+Try asking “Which paid clicks looked suspicious over the last seven days? Show the cost coverage in days.” Tool discovery runs locally. Only an authenticated report request can return data. Tools cannot change campaigns or file refund claims. If a read fails, check the token and site ID in the dashboard. [Support](mailto:support@stopfakeclicks.com) can help without seeing your token.
+
+### Manual configuration for either client
+
+For a manual setup without the plugin, follow these steps. The hosted OAuth service currently accepts ChatGPT and Claude redirects.
 
 1. Download this repository or run `git clone https://github.com/StopFakeClicks/mcp-reports.git`. In its folder run `node --test`. The adapter uses only Node.js built-ins.
 2. Merge the entry below into `mcpServers` in Gemini CLI's `~/.gemini/settings.json` or Antigravity's `~/.gemini/config/mcp_config.json`. Replace the example path with the absolute path to your copy. Restart the client. Verify discovery of the four tools before supplying a credential.
