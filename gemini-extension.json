@@ -1,7 +1,7 @@
 {
   "name": "stopfakeclicks",
   "version": "1.0.0",
-  "description": "Review suspicious Google Ads clicks, cost coverage, Account GUARD alerts and landing page health with four read-only reports.",
+  "description": "Review Google Ads click fraud protection reports from stopfakeclicks. Check suspicious clicks, costs, leads, Account GUARD and landing page health. Read-only.",
   "mcpServers": {
     "stopfakeclicks": {
       "command": "node",

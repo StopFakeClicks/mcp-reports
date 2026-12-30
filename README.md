@@ -1,6 +1,6 @@
 # stopfakeclicks MCP reports
 
-Read Google Ads click quality, Account GUARD, landing page health and evidence reports from [stopfakeclicks](https://stopfakeclicks.com). This repository includes offline examples and an optional command-line reader. Neither changes campaigns.
+[stopfakeclicks](https://stopfakeclicks.com) is a Google Ads click fraud protection platform. Use these read-only MCP reports to compare paid and suspicious clicks, review costs and leads, and check Account GUARD coverage and landing page health. The offline examples and optional command-line reader cannot change campaigns.
 
 ## Hosted MCP server
 

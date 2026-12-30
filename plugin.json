@@ -3,7 +3,7 @@
   "name": "stopfakeclicks",
   "displayName": "stopfakeclicks",
   "version": "1.0.0",
-  "description": "Check suspicious Google Ads clicks, cost coverage, Account GUARD alerts and landing page health. Read four reports without changing campaigns.",
+  "description": "Review Google Ads click fraud protection reports from stopfakeclicks. Check suspicious clicks, costs, leads, Account GUARD and landing page health. Read-only.",
   "author": {
     "name": "stopfakeclicks",
     "url": "https://stopfakeclicks.com"
